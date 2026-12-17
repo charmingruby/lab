@@ -101,7 +101,7 @@ The golden source in `internal/<domain>/repository/`. No interface, no subpackag
 **Rules:**
 
 - ✅ One concrete struct per aggregate, methods named by business meaning.
-- ✅ The repository imports exactly one `internal/platform/store/<provider>` toolkit; the golden source stays concrete.
+- ✅ The repository imports exactly one Erebor store toolkit (currently `github.com/charmingruby/erebor/store/postgrex`); the golden source stays concrete.
 - ✅ Query text lives in named constants grouped in one `map[string]string`, prepared once by the constructor.
 - ✅ The constructor takes the store's querier (for SQL, `postgrex.Querier`), so the same repository works over a pool or a transaction.
 - ✅ Methods delegate to the store helpers (for SQL, `postgrex.One[T]`, `Many[T]`, `Exec`, `ExecReturning`).
@@ -110,7 +110,7 @@ The golden source in `internal/<domain>/repository/`. No interface, no subpackag
 - ❌ No interface for the golden source — usecases take the concrete repository.
 - ❌ No inline queries in methods — always a prepared statement looked up by name.
 - ❌ No per-method timeout boilerplate — the helpers already bound reads and writes.
-- ❌ No repository interface for a second database — a new system of record means a new `internal/platform/store/<provider>` toolkit plus a new concrete repository.
+- ❌ No repository interface for a second database — a new system of record means a toolkit in Erebor plus a new concrete repository in Lab.
 
 ```go
 // internal/<domain>/repository/<aggregate>_repository.go
@@ -172,7 +172,7 @@ Helper semantics:
 
 Reads and writes get a bounded context inside the helper (`DefaultReadTimeout` / `DefaultWriteTimeout`). A missing statement name surfaces as `postgrex.ErrQueryPreparation`.
 
-Repositories are tied to the store they use. There is no `store` port: a second database is a second `internal/platform/store/<provider>` toolkit plus a second concrete repository, not an adapter swap. `Statements` and the query helpers are SQL-specific; a non-SQL store exposes its own primitives.
+Repositories are tied to the store they use. There is no `store` port: a second database needs its own Erebor toolkit plus a second concrete repository in Lab, not an adapter swap. `Statements` and the query helpers are SQL-specific; a non-SQL store exposes its own primitives.
 
 Transactions group the concrete repositories in a `Transaction` struct. `Transact` opens the transaction with `postgrex.RunInTx` and rebuilds each repository over the `*sqlx.Tx`:
 
@@ -205,6 +205,7 @@ One file per implemented use case, plus the concrete `Usecase` struct in `usecas
 **Rules:**
 
 - ✅ Input/output structs live in the usecase file, named `<Verb><Resource>Input` / `<Verb><Resource>Output`.
+- ❌ No repeated payload validation (required/empty fields, structural or format checks) or payload validation tags on inputs. The receiving edge owns these; business validation remains here and in the model. See [validation boundaries](./architecture.md#validation-boundaries).
 - ✅ Infra failures wrap as internal errors with `customerr.Internal(message, err)`.
 - ✅ Domain outcomes map: missing → `NotFound`, duplicate → `Conflict`, invalid → `Validation`.
 - ✅ Atomic writes (multi-repo or read-modify-write) go through the transaction manager. See [architecture.md](./architecture.md#transaction-safety).
@@ -279,9 +280,10 @@ One delivery mechanism. Parse the request, call the use case, write the response
 **Rules:**
 
 - ✅ A request DTO per endpoint with validation tags.
+- ✅ Validate payload presence, required/non-empty fields, and structure/format only at this edge, through Erebor helpers, before mapping to usecase input. Do not move business rules into DTO validation. See [validation boundaries](./architecture.md#validation-boundaries).
 - ✅ Setters answer "created", reads answer "ok".
-- ✅ Every application error goes to `customerr.HandleErr` (typed errors map to statuses per [architecture.md](./architecture.md#error-flow); missing path params use `customerr.WriteBadRequest`).
-- ✅ Path params via the shared helper.
+- ✅ Every application error goes to `customerr.HandleHTTPErr` (typed errors map to statuses per [architecture.md](./architecture.md#error-flow); missing path params use `httpx.WriteBadRequest`).
+- ✅ Path params via Erebor's `httpx.GetPathParam`.
 - ✅ Group routes per aggregate under `/v1/...` in `New(r chi.Router, uc *usecase.Usecase)`.
 - ❌ No business logic or repository access in the endpoint. ❌ Don't hand-roll decode/validate.
 
@@ -326,7 +328,7 @@ func (e *Endpoint) CreateTicketV1(w http.ResponseWriter, r *http.Request) {
 		Priority:    request.Priority,
 	})
 	if err != nil {
-		customerr.HandleErr(w, r, err)
+		customerr.HandleHTTPErr(w, r, err)
 		return
 	}
 

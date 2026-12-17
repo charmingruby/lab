@@ -1,140 +1,73 @@
-# Platform
+# Infrastructure: Erebor
 
-App infrastructure with zero domain awareness. `internal/platform/` holds the capabilities the app needs to run: it knows providers and transports, never a domain.
+Reusable infrastructure lives in [Erebor](https://github.com/charmingruby/erebor), an independent Go library. Lab consumes its public packages; it does not maintain an internal platform.
 
-## What belongs
+## Ownership
 
-Platform is where external SDKs get wrapped and where process-level concerns live. It is not a layer of the domain spine — a domain reaches it through a `client` port (external integrations), a concrete repository (system of record), or a `messaging` port (publisher).
+- **Erebor** owns reusable infrastructure: transport helpers, validation, environment loading, observability, database toolkits, broker transport, and raw provider clients. Anything infrastructure-like belongs there, not in Lab.
+- **Lab** owns application configuration, composition, domain models, usecases, concrete repositories, domain-facing ports and adapters, event contracts, and transport handlers.
+- Missing infrastructure or changes to its behavior belong in Erebor first. Publish a version, then update Lab's dependency. Do not recreate `internal/platform/`, copy library internals, add wrappers that only re-export Erebor, or keep infrastructure-like packages locally.
+- Erebor has zero application/domain awareness and never imports Lab. Domain adapters translate Lab's contracts into the library's primitives.
 
-| Capability  | Shape                       | Layout                                |
-| ----------- | --------------------------- | ------------------------------------- |
-| `httpx`     | toolkit                     | `internal/platform/httpx/`            |
-| `o11y`      | toolkit                     | `internal/platform/o11y/<signal>/`    |
-| `store`     | toolkit                     | `internal/platform/store/<provider>/` |
-| `messaging` | port + adapter + raw client | `internal/platform/messaging/`        |
+## Dependency
 
-## Two shapes
+Consume `github.com/charmingruby/erebor` through a pinned published version in `go.mod`. Do not commit a local `replace`, a sibling-directory dependency, or a workspace requirement.
 
-Platform capabilities take one of two shapes. Only the first is a port:
-
-1. **Port + adapter + raw client** — the app talks to an external system through a swappable contract. Inside platform this is only `messaging`.
-2. **Toolkit** — a thin, provider-specific helper used directly, with no port: `store`, `o11y`, `httpx`.
-
-Do not invent a port for a toolkit. External integrations are the exception that proves the rule: their port lives in the consuming domain's `client/`, and platform only provides the raw client.
+Erebor's README and package documentation own its public API and available capabilities. This document owns how Lab consumes it; do not duplicate the library's internal layout here.
 
 ## Store
 
-`store` is the toolkit for the **system of record**, grouped by provider:
+Repositories use `github.com/charmingruby/erebor/store/postgrex` directly. The golden source stays concrete: no repository interface or `store` port.
 
-```
-internal/platform/store/
-└── <provider>/
-    ├── postgrex.go      # connection (provider entry point)
-    ├── statements.go    # prepared statements
-    ├── query.go         # query helpers
-    ├── transaction.go   # transaction primitive
-    └── error.go         # error classification
-```
-
-- A new database is a sibling under `internal/platform/store/<provider>/`, never a new top-level capability.
-- There is no `store` port. The golden source is concrete, so the repository imports exactly one store toolkit.
-- Swapping databases is a repository rewrite, not an adapter swap.
-- `Statements`, `One`, `Many`, `Exec`, and `ExecReturning` are SQL-specific. A non-SQL store exposes its own primitives.
-- The transaction boundary stays in the domain's `repository/` (`TransactionManager`). `store` only provides the primitive (`RunInTx`).
-- A cache, email provider, object storage, or third-party API is **not** a store: it is a `client` integration with a raw client under `internal/platform/<capability>/<provider>/`.
+- SQL, prepared statement definitions, and mapping to domain models stay in Lab's `repository/`.
+- The transaction boundary stays in the usecase through the domain's `TransactionManager`; Erebor provides the `RunInTx` primitive.
+- A different system-of-record database requires an Erebor toolkit and a concrete repository implementation, not an adapter swap.
+- Cache, email, object storage, and third-party APIs are consumed integrations, not the golden source. Their domain-facing ports and adapters stay in Lab; reusable provider clients belong in Erebor.
 
 Repository usage: [coding-patterns.md](./coding-patterns.md#2-repository-golden-source-concrete).
 
 ## Observability
 
-All signals live under `o11y/`, one package per signal:
-
-```
-internal/platform/o11y/
-└── <signal>/
-```
-
-`logging` is the signal that exists today; `metrics` and `tracing` join it as sibling packages when the app emits those signals.
-
-- `o11y` is a toolkit, not a port. Consumers call it directly (logger from context, tracer, meter).
-- A signal with a specific backend puts it under `o11y/<signal>/<provider>/`, keeping the signal package as the entry point.
-- Observability never imports a domain and never holds business rules.
+Consumers use `github.com/charmingruby/erebor/o11y/logging` directly for logger initialization and context-aware access. Business logging decisions stay in Lab. New reusable signals or backend support belong in Erebor.
 
 ## HTTP
 
-`httpx/` is the transport toolkit:
+`github.com/charmingruby/erebor/httpx` supplies the server, outbound client, request parsing/validation, and response helpers. DTOs, routes, handlers, and application error mapping stay in Lab.
 
-```
-internal/platform/httpx/
-├── server.go       # server, middleware, probes
-├── request.go      # parse + validate
-├── response.go     # success and error writers
-└── client.go       # outbound HTTP client
-```
+`internal/shared/customerr/httperr.go` classifies application errors, logs them, and maps them to HTTP statuses before calling `httpx.WriteErrorResponse`. The library never classifies Lab's errors.
 
-It carries no domain knowledge: handlers, DTOs, and route registration belong to the domain.
-
-`httpx.WriteErrorResponse` writes a supplied HTTP status and error payload. Application error classification, logging, and status mapping live in `internal/shared/customerr/httperr.go`, which depends on `httpx`, never the reverse. Platform packages may depend on one another, but never on application packages outside `internal/platform/`.
-
-Request validation calls `internal/platform/validator.Validate` directly, without context or middleware. Invalid payloads return HTTP 400 with a `message`; validation failures also include `fields`, each containing the JSON field path, validation `code`, and translated `message`.
+Request parsing uses Erebor's `validator` package. Invalid payloads return HTTP 400 with a `message`; field validation failures also include `fields` with the JSON field path, validation `code`, and translated `message`. Preserve these contracts when upgrading.
 
 ## Config
 
-- The root `config/` package loads typed application configuration from the environment once, at boot. It lives outside `internal/platform/`.
-- Defaults and validation live with the config; invalid or missing required configuration aborts startup.
-- One config per app. Shared platform packages never import it.
-- It exposes primitives (URL, port, secret, TTL), never a domain object.
+The root `config/` package owns the application's typed configuration, environment tags, defaults, and application-specific validation. Its `Load` delegates environment and optional `.env` loading to `github.com/charmingruby/erebor/env`.
+
+- Load once at boot; invalid configuration aborts startup.
+- Configuration exposes primitives (URL, port, secret, TTL), never domain objects.
+- Erebor never imports Lab's configuration.
 
 ## Messaging
 
-```
-internal/platform/messaging/
-├── publisher.go              # port
-├── listener.go               # port
-├── publisher/
-│   └── <provider>.go         # outbound adapter
-├── listener/
-│   └── <provider>.go         # inbound adapter: decode + call Handle
-└── broker/
-    └── <provider>/           # raw SDK client
-        ├── reader.go
-        ├── writer.go
-        └── message.go
-```
+Lab currently has no messaging implementation, and the pinned Erebor version does not expose messaging packages. [messaging.md](./messaging.md) defines application conventions and illustrative contracts, not an available library API.
 
-- Ports stay at the root. No provider type crosses the port boundary.
-- Adapters translate between the port and the raw client. One file per provider per direction.
-- `broker/` is not a port and not an adapter: it is the only place that imports the broker SDK and owns connection, fetch/commit, retry, and backoff.
-- A new broker adds `broker/<provider>/`, `publisher/<provider>.go`, and `listener/<provider>.go`. The ports do not change.
-- The domain's listener stays in the domain. The adapter decodes the message and calls `Handle`.
-
-Semantics of publishers, listeners, and event contracts: [messaging.md](./messaging.md).
+When messaging is needed, define reusable broker clients, transport ports, and provider adapters in Erebor first and consume a published version. Event contracts, domain listeners, business error handling, and wiring remain in Lab. Do not create a local messaging infrastructure package as a fallback.
 
 ## Adding a capability
 
-| You need...                            | It goes in                                                                              |
-| -------------------------------------- | --------------------------------------------------------------------------------------- |
-| a new system-of-record database        | `internal/platform/store/<provider>/` plus a concrete repository                        |
-| cache, email, storage, third-party API | `internal/platform/<capability>/<provider>/` raw client plus a domain `client/` port    |
-| a new broker                           | `internal/platform/messaging/broker/<provider>/` plus the two adapters; ports unchanged |
-| a new observability signal             | `internal/platform/o11y/<signal>/`                                                      |
-| new HTTP behavior                      | `internal/platform/httpx/`                                                              |
-| new configuration or env var           | `config/`                                                                               |
+| You need... | Change |
+| --- | --- |
+| reusable transport, validation, observability, store, or provider behavior | implement in Erebor, publish, then update Lab |
+| a domain-facing integration contract or translation | domain `client/` port and adapter in Lab, backed by Erebor |
+| application configuration/defaults | root `config/`, using Erebor's loader |
+| business logic, SQL, application error mapping, or handlers | the responsible Lab domain/shared package |
 
-## Rules
+## Verification
 
-- ✅ Platform has zero domain awareness.
-- ✅ Use a port only when there is a swappable external contract.
-- ✅ Keep provider-specific code in the provider leaf; new providers do not change ports.
-- ✅ Keep the system of record in `store/`; keep consumed integrations in `client/`.
-- ❌ No model, usecase, repository, listener, or business rule in platform.
-- ❌ No import of a domain package.
-- ❌ Never name a package, type, or file `subscriber` or `consumer`.
-- ❌ Never put a cache or third-party integration under `store/`.
+After a dependency upgrade, verify application behavior rather than copying the library's test suite: HTTP validation and error contracts, persistence and transactions, and configuration loading. Run the checks in [testing.md](./testing.md).
 
 ## Related
 
-- [Architecture](./architecture.md) — where platform sits in the dependency spine
+- [Architecture](./architecture.md) — application boundaries and dependency spine
 - [Messaging](./messaging.md) — publishers, listeners, event contracts
-- [External integrations](./external-integrations.md) — ports for consumed integrations
-- [Coding patterns](./coding-patterns.md) — repository usage over `store`
+- [External integrations](./external-integrations.md) — domain ports and adapters
+- [Coding patterns](./coding-patterns.md) — concrete repository usage

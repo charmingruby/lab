@@ -3,7 +3,8 @@ package notifier
 import (
 	"context"
 
-	"github.com/charmingruby/lab/internal/platform/o11y/logging"
+	"github.com/charmingruby/erebor/o11y/logging"
+
 	"github.com/charmingruby/lab/internal/ticket/client"
 )
 

@@ -3,7 +3,8 @@ package repository
 import (
 	"context"
 
-	"github.com/charmingruby/lab/internal/platform/store/postgrex"
+	"github.com/charmingruby/erebor/store/postgrex"
+
 	"github.com/charmingruby/lab/internal/ticket/model"
 )
 

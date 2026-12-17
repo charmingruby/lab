@@ -26,7 +26,7 @@ Source: [internal/ticket/ticket.go](../../internal/ticket/ticket.go)
   - `client/` — outbound ports this domain consumes. Shape owned by [external-integrations.md](./external-integrations.md). Never hosts exposed reads — those live in `public/`.
   - `public/` — concrete readers for other domains. Shape owned by [cross-module-reads.md](./cross-module-reads.md).
 - `internal/shared/` — shared domain language: domain types, typed errors, and ports + adapters used by two or more domains. See the directory for the current set.
-- `internal/platform/` — app infrastructure with zero domain awareness: transport (`httpx`), observability (`o11y/<signal>`), system-of-record toolkit (`store/<provider>`), and broker ports/adapters (`messaging`). Not every capability is a port — only messaging is. Full taxonomy: [platform.md](./platform.md).
+- [Erebor](https://github.com/charmingruby/erebor) — independent library supplying reusable infrastructure through public packages, including HTTP, validation, logging, environment loading, and PostgreSQL helpers. Missing capabilities must be added and published there, not implemented inside Lab. Consumption and ownership: [platform.md](./platform.md).
 - `pkg/` — reserved for code exposed to the outside world.
 
 ## Cross-domain communication
@@ -40,6 +40,14 @@ Full rule + example: [cross-module-reads.md](./cross-module-reads.md).
 Usecases map domain outcomes to typed errors; endpoints map typed errors to transport statuses. Usecases never return raw strings or unwrapped infrastructure errors.
 
 Source: [internal/shared/customerr/customerr.go](../../internal/shared/customerr/customerr.go), [internal/shared/customerr/httperr.go](../../internal/shared/customerr/httperr.go)
+
+## Validation boundaries
+
+Payload validation happens **only at the receiving edge**: HTTP endpoints, inbound listeners, gRPC handlers, or equivalent application entry points. Parse/decode there and check required fields, missing/empty values, types, and structural/format constraints before mapping the payload to usecase input. Use Erebor's transport/validation helpers where available.
+
+Do not duplicate payload guards in usecases, models, or repositories, or add validation tags to usecase inputs for that purpose. Each receiving boundary is responsible for satisfying the input contract; another protocol must validate its own payload rather than relying on HTTP validation.
+
+Business validation is different: existence, conflicts, permissions, allowed domain values, state transitions, and other domain invariants stay in the usecase/model. For example, a missing `priority` is rejected at the edge, while an unsupported business priority is rejected by the domain. Configuration validation remains a boot-time concern, not payload validation.
 
 ## Transaction safety
 
@@ -72,18 +80,18 @@ Inbound consumers are called **listeners** and are registered in `main`, one gor
 
 ### Repository and client shape
 
-`repository/` is concrete — no port interface, no subpackages. For the `client/` port-adapter shape, see [external-integrations.md](./external-integrations.md) (contract in `client/<capability>.go`, one file per provider in `client/<capability>/`). Messaging adapters live under `internal/platform/messaging/<direction>/<provider>.go`; inbound listener packages stay in the domain's delivery folder.
+`repository/` is concrete — no port interface, no subpackages. For the `client/` port-adapter shape, see [external-integrations.md](./external-integrations.md) (contract in `client/<capability>.go`, one file per provider in `client/<capability>/`). Reusable messaging transport adapters belong in Erebor when implemented; inbound domain listener packages stay in the domain's delivery folder.
 
 ### External dependencies
 
-Storage, email, cache, third-party APIs — same shape as `client/`, raw connection in `internal/platform/<capability>/<provider>/`, port scoped to who consumes it (domain-specific vs. shared). Messaging is excluded — it's a delivery mechanism, not an integration, and its ports/adapters live in `internal/platform/messaging/`. See [external-integrations.md](./external-integrations.md).
+Storage, email, cache, third-party APIs — same shape as `client/`, reusable raw clients in Erebor, domain-facing ports and adapters scoped to who consumes them (domain-specific vs. shared). Messaging is excluded — it's a delivery mechanism, not a `client` integration; its reusable transport belongs in Erebor when needed. See [external-integrations.md](./external-integrations.md).
 
-Wire the module in `<domain>/<domain>.go`. Expose concrete read adapters to other domains from the same file. Shared domain language goes in `internal/shared/`. Raw clients go in `internal/platform/`.
+Wire the module in `<domain>/<domain>.go`. Expose concrete read adapters to other domains from the same file. Shared domain language goes in `internal/shared/`. Reusable raw clients are consumed from Erebor.
 
 ## Related
 
 - [Glossary](./glossary.md) — domain terms with source file links
-- [Platform](./platform.md) — capability taxonomy, stores, brokers, observability, config
+- [Infrastructure: Erebor](./platform.md) — library consumption, stores, observability, config, and ownership
 - [Coding patterns](./coding-patterns.md) — complete implementation reference per layer
 - [External integrations](./external-integrations.md) — storage, email, cache, third-party APIs
 - [Messaging](./messaging.md) — event contracts, publishers, listeners, wiring in `main`

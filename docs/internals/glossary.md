@@ -89,13 +89,13 @@ Atomic unit for multi-repo writes and read-modify-write. Rule: [architecture.md]
 
 Domain types, typed errors, ports + adapters used by 2+ domains. See directory: [internal/shared/](../../internal/shared/)
 
-#### platform
+#### Erebor (infrastructure)
 
-App infrastructure with zero domain awareness: `httpx`, `o11y`, `store`, and `messaging`. Only messaging is port + adapter. Rule: [platform.md](./platform.md)
+Independent Go library providing reusable infrastructure with zero domain awareness. Lab consumes published versions rather than maintaining local platform packages. Rule: [platform.md](./platform.md)
 
 #### store
 
-System-of-record toolkit under `internal/platform/store/<provider>/`; no port, and the repository stays concrete. Rule: [platform.md](./platform.md#store)
+System-of-record toolkit consumed from Erebor (`store/postgrex` today); no port, and the repository stays concrete. Rule: [platform.md](./platform.md#store)
 
 #### config
 

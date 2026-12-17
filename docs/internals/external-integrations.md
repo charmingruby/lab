@@ -2,15 +2,15 @@
 
 Any dependency the app doesn't own follows the same three-layer split, regardless of scope. What changes based on scope is only **where the port and adapter live**, never whether they exist.
 
-- **Raw connection**: always in `internal/platform/<capability>/<provider>/`. A thin wrapper around the SDK/client library — connects, configures, exposes primitive operations. No domain awareness, no business logic.
+- **Raw connection**: reusable provider client in Erebor. A thin wrapper around the SDK/client library — connects, configures, exposes primitive operations. No domain awareness, no business logic. If missing, implement and publish it there first.
 - **Port (interface)**: always defined next to whoever consumes it — either a domain's `client/` or `internal/shared/client/`. This is what usecases depend on. It is never mocked: tests use a real adapter (the production one or an in-memory fake).
-- **Adapter**: implements the port by calling the `internal/platform/` raw client. Lives beside the port it implements.
+- **Adapter**: implements the domain-facing port by calling Erebor's raw client. Lives beside the port it implements in Lab; business-specific translation does not move into the library.
 
 `repository/` never hosts this. External integrations aren't a domain's source of truth — they're consumed, so they're always a `client` port.
 
-A **system-of-record database is not an external integration**. Its toolkit lives in `internal/platform/store/<provider>/` and the domain repository stays concrete — no port. See [platform.md](./platform.md#store).
+A **system-of-record database is not an external integration**. Its toolkit comes from Erebor (`store/postgrex` today) and the domain repository stays concrete — no port. See [platform.md](./platform.md#store).
 
-**Messaging is not an external integration.** A queue is a _delivery mechanism_: its ports and provider adapters live in `internal/platform/messaging/`, and the domain's inbound listener stays in its delivery folder. See [architecture.md](./architecture.md).
+**Messaging is not an external integration.** A queue is a _delivery mechanism_: reusable transport ports and provider adapters belong in Erebor when implemented, and the domain's inbound listener stays in its delivery folder. Messaging is not currently available in the pinned library version. See [messaging.md](./messaging.md).
 
 This file owns the port-adapter shape. Other docs link here instead of repeating it.
 
@@ -35,7 +35,7 @@ type Notifier interface {
 }
 ```
 
-Adapters follow `New<Provider>` (`NewConsole`, `NewMemory`) and are wired in `<domain>/<domain>.go`. The usecase depends on the port, never on the SDK or `internal/platform/` directly. `memory.go` additionally exposes `SetError` / `Sent` for the failure-path test.
+Adapters follow `New<Provider>` (`NewConsole`, `NewMemory`) and are wired in `<domain>/<domain>.go`. For consumed integrations, the usecase depends on the domain-facing port, never on the SDK or Erebor's provider client directly. Direct observability toolkit use is separate from this integration boundary. `memory.go` additionally exposes `SetError` / `Sent` for the failure-path test.
 
 ## Decision: domain-specific vs. shared
 
@@ -53,9 +53,9 @@ type ReceiptStorage interface {
 }
 ```
 
-## `internal/platform/` — the raw client, once
+## Erebor — the raw client, once
 
-The actual SDK call goes through one `internal/platform/<capability>/<provider>/` wrapper, built once and passed down. It never imports from `internal/shared/` or `internal/<domain>/`. Capability taxonomy and layout: [platform.md](./platform.md).
+The actual SDK call goes through a reusable Erebor provider client, built once and passed down. Erebor never imports Lab's packages. Do not add a local SDK wrapper as a fallback for a missing capability: implement it in the library, publish, and update the dependency. Consumption and ownership: [platform.md](./platform.md).
 
 ## Testing an integration
 

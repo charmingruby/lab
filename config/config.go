@@ -1,9 +1,6 @@
 package config
 
-import (
-	"github.com/caarlos0/env"
-	"github.com/joho/godotenv"
-)
+import "github.com/charmingruby/erebor/env"
 
 type Config struct {
 	Port        string `env:"PORT"         envDefault:"4000"`
@@ -11,13 +8,5 @@ type Config struct {
 }
 
 func Load() (*Config, error) {
-	_ = godotenv.Load()
-
-	var cfg Config
-
-	if err := env.Parse(&cfg); err != nil {
-		return nil, err
-	}
-
-	return &cfg, nil
+	return env.Load[Config]()
 }

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/charmingruby/lab/internal/platform/httpx"
-	"github.com/charmingruby/lab/internal/platform/o11y/logging"
+	"github.com/charmingruby/erebor/httpx"
+	"github.com/charmingruby/erebor/o11y/logging"
 )
 
 type HTTPError struct {

@@ -9,12 +9,12 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/charmingruby/erebor/httpx"
+	"github.com/charmingruby/erebor/o11y/logging"
+	"github.com/charmingruby/erebor/store/postgrex"
 	"github.com/jmoiron/sqlx"
 
 	"github.com/charmingruby/lab/config"
-	"github.com/charmingruby/lab/internal/platform/httpx"
-	"github.com/charmingruby/lab/internal/platform/o11y/logging"
-	"github.com/charmingruby/lab/internal/platform/store/postgrex"
 	"github.com/charmingruby/lab/internal/ticket"
 )
 

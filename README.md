@@ -18,7 +18,7 @@ task
 ## Docs
 
 - [Architecture overview](docs/internals/architecture.md)
-- [Platform](docs/internals/platform.md)
+- [Infrastructure: Erebor](docs/internals/platform.md)
 - [Glossary](docs/internals/glossary.md)
 - [Coding patterns](docs/internals/coding-patterns.md)
 - [Commands reference](docs/internals/commands.md)

@@ -2,6 +2,8 @@
 
 Messaging is a delivery mechanism, not an integration. A domain speaks to a broker in exactly two directions, and each one has exactly one name:
 
+**Status:** Lab has no messaging implementation, and the pinned Erebor version has no messaging API. The contracts and wiring below are illustrative application conventions, not callable library APIs. Implement and publish the reusable transport in Erebor, where infrastructure belongs, before adding messaging here.
+
 | Direction | Name          | Does                           | Wired in                          |
 | --------- | ------------- | ------------------------------ | --------------------------------- |
 | Outbound  | **Publisher** | writes an event to a topic     | `main`, injected into the usecase |
@@ -19,7 +21,7 @@ type Listener[T any] interface {
 }
 ```
 
-Both ports live in `internal/platform/messaging/`. Provider adapters are files: `internal/platform/messaging/publisher/<provider>.go` and `internal/platform/messaging/listener/<provider>.go`. The raw broker client lives under `internal/platform/messaging/broker/<provider>/`. Full layout: [platform.md](./platform.md#messaging).
+The reusable transport ports, provider adapters, and raw broker client belong in Erebor when implemented. Their public API and package layout must be defined there, not invented locally in Lab. Domain event contracts and handlers stay here. Ownership: [platform.md](./platform.md#messaging).
 
 ## Event contracts
 
@@ -93,7 +95,7 @@ One package per consumed event, versioned in the folder and package name. A brea
 
 - `Listener` is the struct, `New(deps...) *Listener` the constructor, `Handle(ctx, <event>.Message) error` the only entry point the transport calls.
 - `New` assigns injected dependencies without checking them for `nil`; correct wiring belongs to the composition root. Return an error only if construction performs an operation that can actually fail, not for dependency-presence guards. See [coding-patterns.md](./coding-patterns.md#constructors).
-- The listener package never owns the wire type and never imports the broker SDK — the listener adapter in `internal/platform/messaging/listener/<provider>.go` decodes and calls `Handle`.
+- The domain listener package never owns the wire type and never imports the broker SDK — the reusable Erebor transport adapter, once implemented, decodes and calls `Handle`.
 - Keep `Handle` thin: map the event to usecase input and delegate. Repositories, transactions, and business state machines stay behind the usecase. Broker types stay inside the adapter.
 
 Listener only → keep it flat at `<module>/listener/on_<event>_v<n>/`. HTTP and an inbound listener in the same module → use `<module>/delivery/http/` and `<module>/delivery/listener/on_<event>_v<n>/`, without an intermediate `queue/` folder. A publisher alone does not trigger the split: an HTTP-only module that publishes stays flat (`http/`). Events remain outside the delivery folders in either layout. See [architecture.md](./architecture.md#delivery-mechanism-layout).
@@ -114,7 +116,7 @@ func (l *Listener) Handle(ctx context.Context, message order_created_v1.Message)
 
 **Failure semantics:**
 
-- Returning an error stops consumption and skips the ack/commit → the message is redelivered. Use it for infrastructure failures and unparseable messages.
+- The required adapter contract is: returning an error stops consumption and skips the ack/commit so the message can be redelivered according to the broker's policy. Use it for infrastructure failures and unparseable messages; verify this behavior in Erebor's adapter tests before adopting a provider.
 - A failure scoped to one record is logged and skipped inside `Handle`; the message is committed and the batch continues.
 - Delivery is at-least-once, so `Handle` must be idempotent (upserts, replace-by-key, dedupe).
 
@@ -167,6 +169,6 @@ The same `ctx` from `signal.NotifyContext` stops every listener on SIGINT/SIGTER
 ## Related
 
 - [Architecture](./architecture.md#delivery-mechanism-layout) — where the mechanism folder lives
-- [Platform](./platform.md#messaging) — ports, adapters, and the raw broker client
+- [Infrastructure: Erebor](./platform.md#messaging) — ownership and messaging availability
 - [External integrations](./external-integrations.md) — why messaging is not a `client`
 - [Versioning](./versioning.md) — event versions at the caller-facing boundary

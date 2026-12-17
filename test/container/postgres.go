@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/charmingruby/erebor/store/postgrex"
 	"github.com/golang-migrate/migrate/v4"
 	_ "github.com/golang-migrate/migrate/v4/database/postgres"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
@@ -17,8 +18,6 @@ import (
 	_ "github.com/lib/pq"
 	"github.com/stretchr/testify/require"
 	pg "github.com/testcontainers/testcontainers-go/modules/postgres"
-
-	"github.com/charmingruby/lab/internal/platform/store/postgrex"
 )
 
 const (

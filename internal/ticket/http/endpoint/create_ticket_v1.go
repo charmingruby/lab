@@ -3,7 +3,8 @@ package endpoint
 import (
 	"net/http"
 
-	"github.com/charmingruby/lab/internal/platform/httpx"
+	"github.com/charmingruby/erebor/httpx"
+
 	"github.com/charmingruby/lab/internal/shared/customerr"
 	"github.com/charmingruby/lab/internal/ticket/usecase"
 )
