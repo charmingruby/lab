@@ -1,16 +1,13 @@
 # Lab
 
-Lab is a Go template for services with their own business rules and PostgreSQL data. Apply the patterns below when building domains in Lab. An API that only forwards requests can start with a small HTTP handler and skip the template.
+Lab is a Go foundation for validating ideas quickly. When building a domain,
+follow the structure and wiring in [the ticket domain](internal/ticket/).
 
 ## Documentation
 
-Use the [README](README.md) and [Taskfile](Taskfile.yml) for local setup and
-verification commands. Consult the [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
-for shared architecture and engineering conventions. Load the guides relevant
-to the task.
-
-Record durable business rules, contracts, and repository-specific decisions
-in local `docs/` as they arise. Keep plans and scratch notes outside the worktree.
+- Use the [README](README.md) for setup and the [Taskfile](Taskfile.yml) for development and verification commands.
+- Consult the [Lab guides in qwer](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) for architecture and engineering conventions relevant to the task.
+- Record Lab-specific business rules, contracts, and decisions in `docs/`. Keep temporary plans and notes outside the worktree.
 
 ## Skills
 
