@@ -3,7 +3,7 @@ module github.com/charmingruby/lab
 go 1.27.0
 
 require (
-	github.com/charmingruby/erebor v0.0.10
+	github.com/charmingruby/erebor v0.1.0
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/jmoiron/sqlx v1.4.0
 	github.com/stretchr/testify v1.12.1
