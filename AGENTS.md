@@ -1,8 +1,6 @@
 # Lab
 
-Lab is a Go template and reference implementation for services with their
-own business rules and PostgreSQL data. Use the ticket domain as the reference
-for domain structure and wiring.
+Lab is a Go template for services with their own business rules and PostgreSQL data. Apply the patterns below when building domains in Lab. An API that only forwards requests can start with a small HTTP handler and skip the template.
 
 ## Documentation
 

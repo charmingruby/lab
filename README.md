@@ -13,12 +13,6 @@ task mig:up
 task
 ```
 
-## Development
-
-Run `task test` for tests and `task lint` for linting. Integration tests
-require PostgreSQL through the test container or `TEST_DATABASE_URL`.
-See the [Taskfile](Taskfile.yml) for all commands.
-
 ## Skills
 
 Install the qwer skills for Codex and OpenCode:
