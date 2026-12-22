@@ -7,7 +7,7 @@ for domain structure and wiring.
 ## Documentation
 
 Use the [README](README.md) and [Taskfile](Taskfile.yml) for local setup and
-verification commands. Consult the [Lab guides](https://github.com/charmingruby/qwer/blob/main/skills/lab-impl/references/README.md)
+verification commands. Consult the [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
 for shared architecture and engineering conventions. Load the guides relevant
 to the task.
 
