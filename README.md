@@ -17,11 +17,7 @@ task
 
 ## Docs
 
-See the [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
-for architecture and engineering conventions.
-
-Use [`lab-docs`](https://github.com/charmingruby/qwer/blob/main/skills/lab-docs/SKILL.md)
-to understand Lab conventions and find the guides relevant to your task.
+The [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) cover architecture and engineering conventions. Use [`lab-docs`](https://github.com/charmingruby/qwer/blob/main/skills/lab-docs/SKILL.md) to find the right guide and see how its patterns apply to your service.
 
 ## Skills
 
