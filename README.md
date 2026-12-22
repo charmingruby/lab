@@ -15,15 +15,10 @@ task mig:up
 task
 ```
 
+## Skills
+
+Follow the [installation instructions in the qwer README](https://github.com/charmingruby/qwer#install).
+
 ## Docs
 
-- [Architecture overview](docs/internals/architecture.md)
-- [Infrastructure: Erebor](docs/internals/platform.md)
-- [Glossary](docs/internals/glossary.md)
-- [Coding patterns](docs/internals/coding-patterns.md)
-- [Commands reference](docs/internals/commands.md)
-- [Messaging](docs/internals/messaging.md)
-- [External integrations](docs/internals/external-integrations.md)
-- [Cross-module reads](docs/internals/cross-module-reads.md)
-- [Versioning](docs/internals/versioning.md)
-- [Testing](docs/internals/testing.md)
+[Lab documentation](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
