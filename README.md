@@ -1,10 +1,8 @@
 # Lab
 
-A lean Go foundation to build on, AI-friendly by design.
+A Go template for services with their own business rules and PostgreSQL data. Use it for a monolith or an independently deployed service when you need to separate HTTP handling, business logic, and persistence.
 
-## What is this?
-
-A place to validate Go ideas quickly. Copy a domain, tweak, and see if it works.
+If your API only forwards requests, start with a small HTTP handler. Lab comes with domain packages, PostgreSQL setup, and migrations.
 
 ## Getting Started
 
@@ -15,15 +13,14 @@ task mig:up
 task
 ```
 
-## Docs
+## Development
 
-- [Architecture overview](docs/internals/architecture.md)
-- [Infrastructure: Erebor](docs/internals/platform.md)
-- [Glossary](docs/internals/glossary.md)
-- [Coding patterns](docs/internals/coding-patterns.md)
-- [Commands reference](docs/internals/commands.md)
-- [Messaging](docs/internals/messaging.md)
-- [External integrations](docs/internals/external-integrations.md)
-- [Cross-module reads](docs/internals/cross-module-reads.md)
-- [Versioning](docs/internals/versioning.md)
-- [Testing](docs/internals/testing.md)
+Run `task test` for tests and `task lint` for linting. Integration tests
+require PostgreSQL through the test container or `TEST_DATABASE_URL`.
+See the [Taskfile](Taskfile.yml) for all commands.
+
+## Documentation
+
+See the [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) for architecture and
+engineering conventions, and [AGENTS.md](AGENTS.md) for repository guidance
+and skills.
