@@ -15,10 +15,10 @@ task mig:up
 task
 ```
 
-## Docs
-
-The [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) cover architecture and engineering conventions. Use [`lab-docs`](https://github.com/charmingruby/qwer/blob/main/skills/lab-docs/SKILL.md) to find the right guide and see how its patterns apply to your service.
-
 ## Skills
 
 Follow the [installation instructions in the qwer README](https://github.com/charmingruby/qwer#install).
+
+## Docs
+
+[Lab documentation](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
