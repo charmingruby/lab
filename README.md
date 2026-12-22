@@ -22,5 +22,4 @@ for architecture and engineering conventions.
 
 ## Skills
 
-See [qwer](https://github.com/charmingruby/qwer#install) to install the skills
-and [AGENTS.md](AGENTS.md) for when to use them.
+Follow the [installation instructions in the qwer README](https://github.com/charmingruby/qwer#install).
