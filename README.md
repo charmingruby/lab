@@ -21,6 +21,6 @@ See the [Taskfile](Taskfile.yml) for all commands.
 
 ## Documentation
 
-See the [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) for architecture and
+See the [Lab guides](https://github.com/charmingruby/qwer/blob/main/skills/lab-impl/references/README.md) for architecture and
 engineering conventions, and [AGENTS.md](AGENTS.md) for repository guidance
 and skills.
