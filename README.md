@@ -1,8 +1,10 @@
 # Lab
 
-A Go template for services with their own business rules and PostgreSQL data. Use it for a monolith or an independently deployed service when you need to separate HTTP handling, business logic, and persistence.
+A lean Go foundation to build on, AI-friendly by design.
 
-If your API only forwards requests, start with a small HTTP handler. Lab comes with domain packages, PostgreSQL setup, and migrations.
+## What is this?
+
+A place to validate Go ideas quickly. Copy a domain, tweak, and see if it works.
 
 ## Getting Started
 
@@ -13,14 +15,12 @@ task mig:up
 task
 ```
 
+## Docs
+
+See the [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
+for architecture and engineering conventions.
+
 ## Skills
 
-Install the qwer skills for Codex and OpenCode:
-
-```sh
-npx skills add https://github.com/charmingruby/qwer/tree/main --skill '*' --agent codex opencode --global --yes
-```
-
-See [AGENTS.md](AGENTS.md) for when to use each Lab skill and the
-[Lab guides in qwer](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
-for architecture and engineering conventions.
+See [qwer](https://github.com/charmingruby/qwer#install) to install the skills
+and [AGENTS.md](AGENTS.md) for when to use them.
