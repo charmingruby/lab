@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/charmingruby/erebor/o11y/logging"
+	"github.com/charmingruby/erebor/store/postgrex"
 	"github.com/go-chi/chi/v5"
 	"github.com/stretchr/testify/require"
 
@@ -12,7 +13,6 @@ import (
 	"github.com/charmingruby/lab/internal/ticket/http/endpoint"
 	"github.com/charmingruby/lab/internal/ticket/repository"
 	"github.com/charmingruby/lab/internal/ticket/usecase"
-	"github.com/charmingruby/lab/test/container"
 )
 
 func TestMain(m *testing.M) {
@@ -23,7 +23,7 @@ func TestMain(m *testing.M) {
 func newTestEndpoint(t *testing.T) (*endpoint.Endpoint, *usecase.Usecase) {
 	t.Helper()
 
-	db := container.StartPostgres(t)
+	db := postgrex.ConnectContainer(t, "lab_test", "db/migration")
 
 	repo, err := repository.NewTicketRepository(db)
 	require.NoError(t, err)
