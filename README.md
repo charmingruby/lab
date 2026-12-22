@@ -1,28 +1,32 @@
 # Lab
 
-A Go template for services with their own business rules and PostgreSQL data.
-The ticket domain demonstrates how HTTP handlers, use cases, and persistence
-fit together.
+A Go template for services with their own business rules and PostgreSQL data. Use it for a monolith or an independently deployed service when you need to separate HTTP handling, business logic, and persistence.
 
-## Run locally
+If your API only forwards requests, start with a small HTTP handler. Lab comes with domain packages, PostgreSQL setup, and migrations.
 
-You need Go (see [go.mod](go.mod)), Docker with Compose, Task, Air, and the
-golang-migrate CLI.
+## Getting Started
 
 ```sh
 cp .env.example .env
-task compose
+docker compose up -d
 task mig:up
 task
 ```
 
-The API listens on port 4000 by default. Run `task test` for the test suite.
-Integration tests use a PostgreSQL container or an existing database supplied
-through `TEST_DATABASE_URL`. See the [Taskfile](Taskfile.yml) for all commands.
+## Development
 
-## Guides and skills
+Run `task test` for tests and `task lint` for linting. Integration tests
+require PostgreSQL through the test container or `TEST_DATABASE_URL`.
+See the [Taskfile](Taskfile.yml) for all commands.
 
-See the [Lab guides in qwer](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
-for architecture and engineering conventions. The [qwer README](https://github.com/charmingruby/qwer#install)
-has the installation command for Codex and OpenCode. [AGENTS.md](AGENTS.md)
-explains when to use each Lab skill.
+## Skills
+
+Install the qwer skills for Codex and OpenCode:
+
+```sh
+npx skills add https://github.com/charmingruby/qwer/tree/main --skill '*' --agent codex opencode --global --yes
+```
+
+See [AGENTS.md](AGENTS.md) for when to use each Lab skill and the
+[Lab guides in qwer](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
+for architecture and engineering conventions.
