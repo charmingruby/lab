@@ -18,4 +18,5 @@ in local `docs/` as they arise. Keep plans and scratch notes outside the worktre
 
 | Skill | How to use |
 | --- | --- |
+| [`lab-docs`](https://github.com/charmingruby/qwer/blob/main/skills/lab-docs/SKILL.md) | Use to understand Lab conventions, find relevant guides, or see how a service applies a pattern. |
 | [`lab-impl`](https://github.com/charmingruby/qwer/blob/main/skills/lab-impl/SKILL.md) | Use for features, bug fixes, and behavior changes. Read its `SKILL.md` before editing and follow its implementation and verification steps. |
