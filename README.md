@@ -20,6 +20,9 @@ task
 See the [Lab guides](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
 for architecture and engineering conventions.
 
+Use [`lab-docs`](https://github.com/charmingruby/qwer/blob/main/skills/lab-docs/SKILL.md)
+to understand Lab conventions and find the guides relevant to your task.
+
 ## Skills
 
 Follow the [installation instructions in the qwer README](https://github.com/charmingruby/qwer#install).
