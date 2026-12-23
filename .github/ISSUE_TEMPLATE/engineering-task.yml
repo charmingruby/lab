@@ -1,0 +1,32 @@
+name: Engineering task
+description: Propose a maintenance or internal engineering change.
+body:
+  - type: markdown
+    attributes:
+      value: Write the issue title and responses in English.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain why this work is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-change
+    attributes:
+      label: Proposed change
+      description: Describe the work and its scope.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: Describe how to verify the change.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References and dependencies
+      description: Link related work or dependencies.
