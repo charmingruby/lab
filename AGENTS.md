@@ -9,3 +9,10 @@ When a Lab convention is unclear or you need to check whether an approach fits t
 Read the root [lab.yml](lab.yml) before planning changes. It declares project-specific settings. Use the QWER Lab guides to interpret the sections relevant to the task.
 
 See [README.md](README.md) and [Taskfile.yml](Taskfile.yml) for setup and verification.
+
+## Git workflow
+
+- Write issue and pull request titles and bodies, branch names, and commit messages in English.
+- Use the [issue forms](.github/ISSUE_TEMPLATE/) and [pull request template](.github/PULL_REQUEST_TEMPLATE.md) in this repository.
+- Follow the [shared Git workflow conventions](https://github.com/charmingruby/qwer/blob/main/docs/workflow.md) for branch names, Conventional Commits, and pull request titles.
+- Use the [`git-workflow` skill](https://github.com/charmingruby/qwer/blob/main/skills/git-workflow/SKILL.md) for issues, branch names, commit messages, and pull requests.
