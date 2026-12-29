@@ -44,3 +44,6 @@ tasks:
   compose:
     desc: Runs `docker compose up -d`
     cmd: docker compose up -d
+  api:check:
+    desc: Check Hurl request syntax and formatting
+    cmd: hurlfmt --check api/*/*.hurl
