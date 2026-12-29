@@ -1,12 +1,8 @@
 # Lab
 
-Use `lab-impl` for every implementation task, including features, fixes, and refactors. Read the skill before editing and follow it through verification. Delegate task navigation and verification discovery to it; discover domains, tests, and commands from the current repository.
+Use `lab-impl` for implementation, including fixes and refactors. It owns navigation, implementation, and verification in the active repository.
 
-Use `lab-docs` for Lab conventions, architecture questions, and documentation needed by an implementation. The skill selects bundled guides and loads relevant rules/examples on demand. Do not bypass it by fetching guide files from GitHub or assume reference domains exist locally.
-
-## Project manifest
-
-Read root [lab.yml](lab.yml) before planning changes. Use `lab-docs` to interpret applicable project settings and conventions.
+Use `lab-docs` for Lab conventions and architecture questions. During implementation, `lab-impl` uses it to select readings and apply the project policy in [lab.yml](lab.yml).
 
 ## Git workflow
 
