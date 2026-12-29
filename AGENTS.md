@@ -1,20 +1,15 @@
 # Lab
 
-Use [lab-impl](https://github.com/charmingruby/qwer/blob/main/skills/lab-impl/SKILL.md) for every implementation task, including features, fixes, and refactors. Read the skill before editing and follow it through verification.
+Use `lab-impl` for every implementation task, including features, fixes, and refactors. Read the skill before editing and follow it through verification. Delegate task navigation and verification discovery to it; discover domains, tests, and commands from the current repository.
 
-When a Lab convention is unclear or you need to check whether an approach fits the architecture, use [lab-docs](https://github.com/charmingruby/qwer/blob/main/skills/lab-docs/SKILL.md) to find the relevant guidance in the [Lab guides](https://github.com/charmingruby/qwer/tree/main/docs/lab).
+Use `lab-docs` for Lab conventions, architecture questions, and documentation needed by an implementation. The skill selects bundled guides and loads relevant rules/examples on demand. Do not bypass it by fetching guide files from GitHub or assume reference domains exist locally.
 
 ## Project manifest
 
-Read the root [lab.yml](lab.yml) before planning changes. It declares project-specific settings. Use the QWER Lab guides to interpret the sections relevant to the task.
-
-Delegate task navigation, reading selection, and verification discovery to `lab-impl`. Discover affected domains, tests, and commands from the current repository; do not assume reference domains exist here.
-
-See [README.md](README.md) and [Taskfile.yml](Taskfile.yml) for setup and verification.
+Read root [lab.yml](lab.yml) before planning changes. Use `lab-docs` to interpret applicable project settings and conventions.
 
 ## Git workflow
 
 - Write issue and pull request titles and bodies, branch names, and commit messages in English.
 - Use the [issue forms](.github/ISSUE_TEMPLATE/) and [pull request template](.github/PULL_REQUEST_TEMPLATE.md) in this repository.
-- Follow the [shared Git workflow conventions](https://github.com/charmingruby/qwer/blob/main/docs/workflow.md) for branch names, Conventional Commits, and pull request titles.
-- Use the [`git-workflow` skill](https://github.com/charmingruby/qwer/blob/main/skills/git-workflow/SKILL.md) for issues, branch names, commit messages, and pull requests.
+- Use `git-workflow` for issues, branch names, commit messages, and pull requests.
