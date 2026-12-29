@@ -25,14 +25,14 @@ Follow the [installation instructions in the qwer README](https://github.com/cha
 
 ## API documentation
 
-[api/ticket/](api/ticket/) contains self-contained Hurl scenarios for creating, reading, and assigning tickets, including validation, not-found, and invalid-transition responses. This follows the [Lab API standard](https://github.com/charmingruby/qwer/blob/main/docs/lab/api.md).
+[api/ticket/](api/ticket/) contains one Hurl request per API operation: create, get, and assign a ticket. This follows the [Lab API standard](https://github.com/charmingruby/qwer/blob/main/docs/lab/api.md).
 
-Install Hurl (including `hurlfmt`), then complete Getting Started above: PostgreSQL, migrations, and the API must be running. Every file defines `base_url=http://localhost:4000` internally. Run from the repository root:
+Install Hurl (including `hurlfmt`) and complete Getting Started above: PostgreSQL, migrations, and the API must be running. Each file defines `base_url=http://localhost:4000` internally.
 
 ```sh
-hurl --test api/ticket/assign-v1.hurl
-task api:test
+hurl api/ticket/create-v1.hurl
+task api:call -- api/ticket/get-v1.hurl
 task api:check
 ```
 
-Each successful workflow creates its own ticket and captures its ID; files can run independently and repeatedly without manual preparation or an external variables file. Scenarios persist sample tickets. Use a disposable local database; recreating that database and reapplying migrations resets the data.
+Get and assign require an existing ticket. Set `ticket_id` inside the selected file to its ID; the create call returns an ID if you need a new ticket. Set `assignee_id` in the assign file to the desired user. Each file sends only its named request, with no automatic setup or chained calls. Create and assign persist changes in the configured database.

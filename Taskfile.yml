@@ -44,9 +44,9 @@ tasks:
   compose:
     desc: Runs `docker compose up -d`
     cmd: docker compose up -d
-  api:test:
-    desc: Run executable API documentation against the local service
-    cmd: hurl --test api/*/*.hurl
+  api:call:
+    desc: Execute a selected Hurl API request
+    cmd: hurl {{.CLI_ARGS}}
   api:check:
-    desc: Check Hurl scenario syntax and formatting
+    desc: Check Hurl request syntax and formatting
     cmd: hurlfmt --check api/*/*.hurl
