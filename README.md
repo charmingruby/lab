@@ -31,7 +31,7 @@ Install Hurl (including `hurlfmt`) and complete Getting Started above: PostgreSQ
 
 ```sh
 hurl api/ticket/create-v1.hurl
-task api:call -- api/ticket/get-v1.hurl
+hurl api/ticket/get-v1.hurl
 task api:check
 ```
 
