@@ -6,6 +6,5 @@ Use `lab-docs` for Lab conventions and architecture questions. During implementa
 
 ## Git workflow
 
-- Write issue and pull request titles and bodies, branch names, and commit messages in English.
 - Use the [issue forms](.github/ISSUE_TEMPLATE/) and [pull request template](.github/PULL_REQUEST_TEMPLATE.md) in this repository.
 - Use `git-workflow` for issues, branch names, commit messages, and pull requests.
