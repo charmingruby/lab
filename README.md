@@ -17,8 +17,8 @@ task
 
 ## Skills
 
-Follow the [installation instructions in the qwer README](https://github.com/charmingruby/qwer#install).
+You need to install the qwer skills before working on Lab. Follow the [qwer setup instructions](https://github.com/charmingruby/qwer#install).
 
-## Docs
+## Guidelines
 
-[Lab documentation](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
+Follow the [guidelines](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) for architecture and development conventions.
