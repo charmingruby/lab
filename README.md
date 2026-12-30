@@ -15,24 +15,12 @@ task mig:up
 task
 ```
 
+See [example API requests](api/ticket/).
+
 ## Skills
 
-Follow the [installation instructions in the qwer README](https://github.com/charmingruby/qwer#install).
+You need to install the qwer skills before working on Lab. Follow the [qwer setup instructions](https://github.com/charmingruby/qwer#install).
 
-## Docs
+## Guidelines
 
-[Lab documentation](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md)
-
-## API documentation
-
-[api/ticket/](api/ticket/) contains one Hurl request per API operation: create, get, and assign a ticket. This follows the [Lab API standard](https://github.com/charmingruby/qwer/blob/main/docs/lab/api.md).
-
-Install Hurl (including `hurlfmt`) and complete Getting Started above: PostgreSQL, migrations, and the API must be running. Each file defines `base_url=http://localhost:4000` internally.
-
-```sh
-hurl api/ticket/create-v1.hurl
-hurl api/ticket/get-v1.hurl
-task api:check
-```
-
-Get and assign require an existing ticket. Set `ticket_id` inside the selected file to its ID; the create call returns an ID if you need a new ticket. Set `assignee_id` in the assign file to the desired user. Each file sends only its named request, with no automatic setup or chained calls. Create and assign persist changes in the configured database.
+Follow the [guidelines](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) for architecture and development conventions.
