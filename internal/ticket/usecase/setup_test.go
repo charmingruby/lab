@@ -6,12 +6,12 @@ import (
 	"testing"
 
 	"github.com/charmingruby/erebor/o11y/logging"
+	"github.com/charmingruby/erebor/store/postgrex"
 	"github.com/stretchr/testify/require"
 
 	"github.com/charmingruby/lab/internal/ticket/client/notifier"
 	"github.com/charmingruby/lab/internal/ticket/repository"
 	"github.com/charmingruby/lab/internal/ticket/usecase"
-	"github.com/charmingruby/lab/test/container"
 )
 
 func TestMain(m *testing.M) {
@@ -28,7 +28,7 @@ type testService struct {
 func newTestService(t *testing.T) testService {
 	t.Helper()
 
-	db := container.StartPostgres(t)
+	db := postgrex.ConnectContainer(t, "lab_test", "db/migration")
 
 	repo, err := repository.NewTicketRepository(db)
 	require.NoError(t, err)

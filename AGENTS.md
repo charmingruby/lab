@@ -1,17 +1,10 @@
 # Lab
 
-Lab is a Go foundation for validating ideas quickly. When building a domain, follow the structure and wiring in [the ticket domain](internal/ticket/).
+Use `lab-impl` for implementation, including fixes and refactors. It owns navigation, implementation, and verification in the active repository.
 
-## Documentation
+Use `lab-docs` for Lab conventions and architecture questions. During implementation, `lab-impl` uses it to select readings and apply the project policy in [lab.yml](lab.yml).
 
-- Use the [README](README.md) for setup and the [Taskfile](Taskfile.yml) for development and verification commands.
-- Consult the [Lab guides in qwer](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) for architecture and engineering conventions relevant to the task.
+## Git workflow
 
-## Skills
-
-[Install the qwer skills](README.md#skills) before using the workflows below.
-
-| Skill                                                                                 | How to use                                                                                                                                  |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`lab-docs`](https://github.com/charmingruby/qwer/blob/main/skills/lab-docs/SKILL.md) | Use to understand Lab conventions, find relevant guides, or see how a service applies a pattern.                                            |
-| [`lab-impl`](https://github.com/charmingruby/qwer/blob/main/skills/lab-impl/SKILL.md) | Use for features, bug fixes, and behavior changes. Read its `SKILL.md` before editing and follow its implementation and verification steps. |
+- Use the [issue forms](.github/ISSUE_TEMPLATE/) and [pull request template](.github/PULL_REQUEST_TEMPLATE.md) in this repository.
+- Use `git-workflow` for issues, branch names, commit messages, and pull requests.

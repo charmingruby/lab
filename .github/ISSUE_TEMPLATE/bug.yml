@@ -1,0 +1,37 @@
+name: Bug report
+description: Report behavior that differs from what you expect.
+body:
+  - type: markdown
+    attributes:
+      value: Write the issue title and responses in English.
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current behavior
+      description: Describe what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: Describe what should have happened.
+    validations:
+      required: true
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the steps that reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the version and environment where you saw the problem.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs and examples
+      description: Add relevant logs, screenshots, or a minimal example.

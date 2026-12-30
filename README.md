@@ -15,6 +15,8 @@ task mig:up
 task
 ```
 
+See [example API requests](api/ticket/).
+
 ## Skills
 
 You need to install the qwer skills before working on Lab. Follow the [qwer setup instructions](https://github.com/charmingruby/qwer#install).

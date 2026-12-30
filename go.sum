@@ -14,8 +14,8 @@ github.com/cenkalti/backoff/v4 v4.3.0 h1:MyRJ/UdXutAwSAT+s3wNd7MfTIcy71VQueUuFK3
 github.com/cenkalti/backoff/v4 v4.3.0/go.mod h1:Y3VNntkOUPxTVeUxJ/G5vcM//AlwfmyYozVcomhLiZE=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
-github.com/charmingruby/erebor v0.0.10 h1:roGG5mMNc/RSfdU6zRAI6fVPkKJx0HfQBS2oyFuSSI8=
-github.com/charmingruby/erebor v0.0.10/go.mod h1:bjh8UqoJKeNiAiDAflT00HLdvVUCxXfMIZ23pSR2smY=
+github.com/charmingruby/erebor v0.1.0 h1:YigfWV1itnuf5JpfMKfN2ZQYQDq1Gy9VrmhcRCW6VxU=
+github.com/charmingruby/erebor v0.1.0/go.mod h1:4w5SugjDTKIr4SHUTXsLCxAyejYmpJF5lSMORfm5RGc=
 github.com/containerd/errdefs v1.0.0 h1:tg5yIfIlQIrxYtu9ajqY42W3lpS19XqdxRQeEwYG8PI=
 github.com/containerd/errdefs v1.0.0/go.mod h1:+YBYIdtsnF4Iw6nWZhJcqGSg/dwvV7tyJ/kCkyJ2k+M=
 github.com/containerd/errdefs/pkg v0.3.0 h1:9IKJ06FvyNlexW690DXuQNx2KA2cUJXx151Xdx3ZPPE=

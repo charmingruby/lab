@@ -1,0 +1,32 @@
+name: Change request
+description: Propose a feature, improvement, or internal change.
+body:
+  - type: markdown
+    attributes:
+      value: Write the issue title and responses in English.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain why the change is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: desired-outcome
+    attributes:
+      label: Desired outcome
+      description: Describe what should change and what should be true when the work is complete.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How to verify
+      description: Describe how to confirm the desired outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-approach
+    attributes:
+      label: Proposed approach
+      description: Share an implementation idea if you have one.
